@@ -39,3 +39,23 @@ _Avoid_: Media kit, oferta comercial
 **Conexión con redes**:
 Acceso visible pero secundario desde el blog a los canales sociales donde vive la comunidad y se comparte contenido inmediato, sin reproducir sus publicaciones en la portada.
 _Avoid_: Feed social
+
+**Cuaderno de ruta atlántico contemporáneo**:
+Concepto rector visual que combina una expresión editorial, cálida y luminosa con referencias sutiles a la luz, la costa y la textura de Cádiz. La fotografía real y el contenido mantienen el protagonismo, mientras la luna, la ilustración y el movimiento aportan identidad sin convertir la experiencia en infantil, náutica literal ni espacial.
+_Avoid_: Estética camper infantil, temática marinera, universo espacial, lujo hotelero
+
+**Imagen inaugural**:
+Paisaje real de viaje durante la hora dorada atlántica, con la autocaravana integrada en el entorno, que abre la portada y presenta el universo de la marca sin mostrar personas. La escena aporta calidez y emoción sin oscurecer la interfaz; Laura se reserva para otros puntos donde su presencia aporte confianza o contexto editorial.
+_Avoid_: Retrato de Laura en el hero, niños identificables, fotografía de catálogo
+
+**Paleta atlántica**:
+Sistema cromático contenido con caliza cálida (`#F3EDE1`) y azul atlántico profundo (`#173B4D`) como base, acompañado por coral de poniente (`#E9785D`), arena dorada (`#D9B978`) y verde salina (`#7FA69A`) como acentos jerarquizados. Mantiene la interfaz luminosa y adulta aunque la fotografía emplee tonos cálidos de atardecer.
+_Avoid_: Blanco clínico, superficies oscuras dominantes, colores con el mismo peso, paleta infantil
+
+**Voz tipográfica editorial**:
+Contraste entre una serif expresiva y orgánica para titulares y una sans serif limpia para navegación, lectura e información práctica. Los gestos manuscritos se limitan a intervenciones ilustradas excepcionales y no forman una tercera voz recurrente.
+_Avoid_: Identidad completamente sans serif, serif neutra corporativa, tipografía manuscrita para lectura
+
+**Asimetría controlada**:
+Composición que permite titulares de gran escala, ritmos descentrados y fotografías que rompen puntualmente la cuadrícula, apoyándose siempre en espacio abundante y una estructura rigurosa para rutas, datos y acciones. La expresividad nunca dificulta la lectura ni la orientación.
+_Avoid_: Cuadrícula uniforme en toda la portada, caos editorial, texto girado o deliberadamente ilegible
