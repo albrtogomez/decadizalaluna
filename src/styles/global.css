@@ -1,0 +1,355 @@
+/* ==========================================================================
+   De Cádiz a la Luna — prototipo de portada
+   Sistema visual: cuaderno de ruta atlántico contemporáneo
+   ========================================================================== */
+
+:root {
+  /* Paleta atlántica */
+  --caliza: #f3ede1;
+  --azul: #173b4d;
+  --coral: #e9785d;
+  --arena: #d9b978;
+  --salina: #7fa69a;
+
+  /* Derivados con jerarquía (el azul y la caliza construyen la interfaz) */
+  --azul-suave: rgba(23, 59, 77, 0.62);
+  --azul-velo: rgba(23, 59, 77, 0.14);
+  --caliza-velo: rgba(243, 237, 225, 0.85);
+  --arena-suave: color-mix(in srgb, var(--arena) 26%, var(--caliza));
+  --linea: rgba(23, 59, 77, 0.18);
+
+  /* Voz tipográfica editorial */
+  --fuente-titular: 'Fraunces Variable', Georgia, serif;
+  --fuente-texto: 'Inter Variable', system-ui, sans-serif;
+
+  /* Escala tipográfica */
+  --escala-hero: clamp(2.6rem, 1rem + 6.4vw, 5.4rem);
+  --escala-seccion: clamp(2rem, 1.1rem + 3.4vw, 3.4rem);
+  --escala-bloque: clamp(1.45rem, 1.1rem + 1.4vw, 2.1rem);
+  --escala-detalle: clamp(1.1rem, 1rem + 0.6vw, 1.35rem);
+
+  /* Ritmo vertical */
+  --espacio-seccion: clamp(5rem, 4rem + 7vh, 9rem);
+  --margen-pagina: clamp(1.25rem, 4vw, 4.5rem);
+  --ancho-maximo: 84rem;
+}
+
+/* --- Base ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--caliza);
+  color: var(--azul);
+  font-family: var(--fuente-texto);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--fuente-titular);
+  font-variation-settings: 'opsz' 72, 'SOFT' 30, 'WONK' 1;
+  font-weight: 480;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+figure {
+  margin: 0;
+}
+
+::selection {
+  background: var(--coral);
+  color: var(--caliza);
+}
+
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --- Utilidades ----------------------------------------------------------- */
+
+.contenedor {
+  width: min(100% - 2 * var(--margen-pagina), var(--ancho-maximo));
+  margin-inline: auto;
+}
+
+.oculto-visual {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.salto-contenido {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--azul);
+  color: var(--caliza);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.salto-contenido:focus-visible {
+  transform: none;
+}
+
+/* Etiqueta editorial (kicker) con gesto de línea de ruta */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.etiqueta::before {
+  content: '';
+  width: 2.2rem;
+  border-top: 2px dashed currentColor;
+  opacity: 0.55;
+}
+
+/* Acción principal: píldora coral */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.7rem;
+  background: var(--coral);
+  color: var(--azul);
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(23, 59, 77, 0.45);
+}
+
+.boton .flecha {
+  transition: transform 0.25s ease;
+}
+
+.boton:hover .flecha {
+  transform: translateX(4px);
+}
+
+/* Acción secundaria: enlace editorial con subrayado coral */
+.enlace-ruta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  text-decoration: none;
+  background-image: linear-gradient(var(--coral), var(--coral));
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 0 100%;
+  padding-bottom: 0.2rem;
+  transition: background-size 0.3s ease;
+}
+
+.enlace-ruta:hover {
+  background-size: 38% 2px;
+}
+
+.enlace-ruta .flecha {
+  transition: transform 0.25s ease;
+}
+
+.enlace-ruta:hover .flecha {
+  transform: translateX(4px);
+}
+
+.flecha {
+  display: inline-block;
+}
+
+/* --- Secciones ------------------------------------------------------------ */
+
+.seccion {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--espacio-seccion);
+}
+
+.seccion-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(2.5rem, 5vh, 4rem);
+}
+
+.titular-seccion {
+  font-size: var(--escala-seccion);
+}
+
+.titular-seccion--menor {
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem);
+}
+
+/* Categoría editorial de un contenido */
+.categoria {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul-suave);
+}
+
+.categoria::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--salina);
+}
+
+/* --- Escenas (marcadores de posición fotográficos) ------------------------ */
+
+.escena {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--azul-velo);
+}
+
+.escena svg {
+  width: 100%;
+  height: 100%;
+}
+
+.escena > .escena-svg {
+  position: absolute;
+  inset: 0;
+}
+
+.escena-nota {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.35rem 0.7rem;
+  background: var(--caliza-velo);
+  color: var(--azul);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.escena:hover .escena-nota {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .escena-nota {
+    display: none;
+  }
+}
+
+/* --- Línea de ruta global -------------------------------------------------- */
+
+.linea-ruta {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 56rem) {
+  .linea-ruta {
+    display: none;
+  }
+}
+
+/* --- Movimiento reducido --------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

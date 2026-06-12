@@ -1,0 +1,221 @@
+---
+import Escena from './Escena.astro';
+import { contenidosDestacados } from '../data/portada';
+
+const [principal, ...secundarios] = contenidosDestacados;
+---
+
+<section class="seccion empieza" id="empieza" aria-labelledby="empieza-titulo">
+  <div class="contenedor">
+    <header class="seccion-cabecera" data-revela>
+      <div class="empieza-encabezado">
+        <p class="etiqueta">Selección editorial</p>
+        <h2 class="titular-seccion" id="empieza-titulo">Empieza por aquí</h2>
+      </div>
+      <a class="enlace-ruta" href="#paradas" title="El archivo completo queda fuera del prototipo">
+        Ver todas las historias <span class="flecha" aria-hidden="true">→</span>
+      </a>
+    </header>
+
+    <div class="empieza-rejilla">
+      <article class="empieza-principal" data-revela>
+        <a class="empieza-principal-enlace" href="#" title="El artículo queda fuera del prototipo">
+          <div class="empieza-medios" data-empieza-medios data-parallax>
+            <div class="empieza-capa esta-activa" data-empieza-imagen="0">
+              <Escena nombre={principal.escena} nota={principal.notaFoto} clase="empieza-escena" />
+            </div>
+            {
+              secundarios.map((articulo, indice) => (
+                <div class="empieza-capa" data-empieza-imagen={String(indice + 1)}>
+                  <Escena nombre={articulo.escena} nota={articulo.notaFoto} clase="empieza-escena" />
+                </div>
+              ))
+            }
+          </div>
+          <p class="categoria">{principal.categoria}</p>
+          <h3 class="empieza-principal-titulo">{principal.titulo}</h3>
+          <p class="empieza-valor">{principal.valor}</p>
+          <p class="empieza-leer">
+            Leer la guía <span class="flecha" aria-hidden="true">→</span>
+          </p>
+        </a>
+      </article>
+
+      <ol class="empieza-lista">
+        {
+          secundarios.map((articulo, indice) => (
+            <li class="empieza-item" data-empieza-indice={String(indice + 1)} data-revela>
+              <a class="empieza-enlace" href="#" title="El artículo queda fuera del prototipo">
+                <span class="empieza-numero" aria-hidden="true">
+                  0{indice + 1}
+                </span>
+                <span class="empieza-info">
+                  <span class="categoria">{articulo.categoria}</span>
+                  <span class="empieza-titulo">{articulo.titulo}</span>
+                  <span class="empieza-valor">{articulo.valor}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .empieza-encabezado {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .empieza-rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .empieza-principal-enlace {
+    display: block;
+    text-decoration: none;
+  }
+
+  .empieza-medios {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.4rem;
+  }
+
+  .empieza-capa {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.55s ease;
+  }
+
+  .empieza-capa.esta-activa {
+    opacity: 1;
+  }
+
+  .empieza-capa :global(.empieza-escena) {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+  }
+
+  .empieza-principal-titulo {
+    margin-top: 0.7rem;
+    font-size: var(--escala-bloque);
+    transition: color 0.25s ease;
+  }
+
+  .empieza-principal-enlace:hover .empieza-principal-titulo {
+    color: var(--coral);
+  }
+
+  .empieza-valor {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--azul-suave);
+    max-width: 34rem;
+  }
+
+  .empieza-leer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    font-weight: 620;
+    font-size: 0.95rem;
+    padding-bottom: 0.2rem;
+    background-image: linear-gradient(var(--coral), var(--coral));
+    background-repeat: no-repeat;
+    background-size: 100% 2px;
+    background-position: 0 100%;
+  }
+
+  /* Lista editorial numerada */
+  .empieza-lista {
+    counter-reset: editorial;
+    border-top: 1px solid var(--linea);
+  }
+
+  .empieza-enlace {
+    display: flex;
+    gap: 1.4rem;
+    padding: 1.5rem 0.4rem;
+    border-bottom: 1px solid var(--linea);
+    text-decoration: none;
+    transition: background-color 0.25s ease;
+  }
+
+  .empieza-enlace:hover {
+    background: rgba(217, 185, 120, 0.14);
+  }
+
+  .empieza-numero {
+    font-family: var(--fuente-titular);
+    font-style: italic;
+    font-variation-settings: 'opsz' 40, 'SOFT' 60, 'WONK' 1;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: var(--coral);
+    min-width: 2.4rem;
+  }
+
+  .empieza-info {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .empieza-titulo {
+    font-family: var(--fuente-titular);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 520;
+    transition: color 0.25s ease;
+  }
+
+  .empieza-enlace:hover .empieza-titulo {
+    color: var(--coral);
+  }
+
+  @media (max-width: 56rem) {
+    .empieza-rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Cambio suave de la imagen asociada al enfocar cada artículo secundario.
+  const medios = document.querySelector('[data-empieza-medios]');
+  const lista = document.querySelector('.empieza-lista');
+
+  if (medios && lista) {
+    const capas = medios.querySelectorAll<HTMLElement>('[data-empieza-imagen]');
+    const items = lista.querySelectorAll<HTMLElement>('[data-empieza-indice]');
+
+    const activar = (indice: string) => {
+      capas.forEach((capa) => {
+        capa.classList.toggle('esta-activa', capa.dataset.empiezaImagen === indice);
+      });
+    };
+
+    items.forEach((item) => {
+      const indice = item.dataset.empiezaIndice ?? '0';
+      item.addEventListener('mouseenter', () => activar(indice));
+      item.addEventListener('focusin', () => activar(indice));
+    });
+
+    lista.addEventListener('mouseleave', () => activar('0'));
+    lista.addEventListener('focusout', (evento) => {
+      const destino = (evento as FocusEvent).relatedTarget;
+      if (!(destino instanceof Node) || !lista.contains(destino)) activar('0');
+    });
+  }
+</script>

@@ -1,0 +1,209 @@
+---
+import Escena from './Escena.astro';
+---
+
+<section class="seccion cadiz" id="cadiz" aria-labelledby="cadiz-titulo">
+  <div class="cadiz-velo" aria-hidden="true" data-cadiz-velo></div>
+  <div class="contenedor cadiz-rejilla">
+    <div class="cadiz-texto">
+      <p class="etiqueta cadiz-etiqueta" data-revela>Nuestro punto de partida</p>
+      <h2 class="titular-seccion cadiz-titulo" id="cadiz-titulo" data-revela>
+        Cádiz se descubre <em>sin prisa</em>
+      </h2>
+      <p class="cadiz-apoyo" data-revela>
+        Playas, pueblos, naturaleza y escapadas que conocemos de cerca y disfrutamos en familia.
+      </p>
+      <p class="cadiz-accion" data-revela>
+        <a class="boton" href="#paradas" title="La página territorial queda fuera del prototipo">
+          Descubrir Cádiz <span class="flecha" aria-hidden="true">→</span>
+        </a>
+      </p>
+    </div>
+
+    <div class="cadiz-visual" data-revela>
+      <svg class="cadiz-mapa" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+        <path
+          class="mapa-contorno"
+          data-dibuja
+          d="M70 40 C120 18 210 22 256 42 C320 64 356 116 348 176 C342 244 326 304 278 352 C248 384 200 402 162 380 C120 356 92 296 82 232 C72 168 60 96 70 40 Z"
+          fill="rgba(243, 237, 225, 0.04)"
+          stroke="#7FA69A"
+          stroke-width="2.5"
+          stroke-linecap="round"></path>
+        <path
+          class="mapa-ruta"
+          data-dibuja
+          d="M86 64 C120 110 148 142 158 192 C168 244 206 262 228 300 C244 330 224 356 196 372"
+          fill="none"
+          stroke="#F3EDE1"
+          stroke-width="3"
+          stroke-linecap="round"></path>
+        <g class="mapa-marcadores">
+          <circle cx="86" cy="64" r="5" fill="#E9785D"></circle>
+          <text x="100" y="60">Playas</text>
+          <circle cx="158" cy="192" r="5" fill="#D9B978"></circle>
+          <text x="172" y="188">Planes</text>
+          <circle cx="228" cy="300" r="5" fill="#7FA69A"></circle>
+          <text x="242" y="296">Escapadas</text>
+          <circle cx="196" cy="372" r="5" fill="#E9785D"></circle>
+          <text x="210" y="392">Autocaravana</text>
+        </g>
+      </svg>
+
+      <div class="cadiz-collage">
+        <Escena
+          nombre="cadiz-caleta"
+          clase="cadiz-foto cadiz-foto--caleta"
+          nota="Foto prevista: cala urbana con barcas varadas y la silueta de la ciudad al fondo"
+        />
+        <Escena
+          nombre="cadiz-pueblo"
+          clase="cadiz-foto cadiz-foto--pueblo"
+          nota="Foto prevista: pueblo blanco en ladera entre olivos"
+        />
+        <Escena
+          nombre="cadiz-salinas"
+          clase="cadiz-foto cadiz-foto--salinas"
+          nota="Foto prevista: salinas en bandas de color con montones de sal"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Único gran momento de fondo azul atlántico profundo de la portada */
+  .cadiz {
+    background: var(--azul);
+    color: var(--caliza);
+    padding-block: clamp(6rem, 8rem, 10rem);
+  }
+
+  .cadiz-velo {
+    position: absolute;
+    inset: 0;
+    background: var(--caliza);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cadiz-rejilla {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .cadiz-etiqueta {
+    color: var(--salina);
+  }
+
+  .cadiz-titulo {
+    margin-top: 1.2rem;
+    color: var(--caliza);
+  }
+
+  .cadiz-titulo em {
+    font-style: italic;
+    font-variation-settings: 'opsz' 72, 'SOFT' 70, 'WONK' 1;
+  }
+
+  .cadiz-apoyo {
+    margin-top: 1.4rem;
+    font-size: var(--escala-detalle);
+    line-height: 1.6;
+    color: rgba(243, 237, 225, 0.85);
+    max-width: 26rem;
+  }
+
+  .cadiz-accion {
+    margin-top: 2.2rem;
+  }
+
+  .cadiz-visual {
+    position: relative;
+    min-height: clamp(26rem, 56vw, 36rem);
+  }
+
+  .cadiz-mapa {
+    position: absolute;
+    left: 0;
+    top: 4%;
+    width: min(52%, 22rem);
+    opacity: 0.95;
+  }
+
+  .mapa-marcadores text {
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+    font-weight: 550;
+    letter-spacing: 0.04em;
+    fill: rgba(243, 237, 225, 0.82);
+  }
+
+  .cadiz-collage :global(.cadiz-foto) {
+    position: absolute;
+    border-radius: 8px;
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55);
+  }
+
+  .cadiz-collage :global(.cadiz-foto--caleta) {
+    right: 0;
+    top: 0;
+    width: 56%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .cadiz-collage :global(.cadiz-foto--pueblo) {
+    left: 24%;
+    bottom: 0;
+    width: 42%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .cadiz-collage :global(.cadiz-foto--salinas) {
+    right: 4%;
+    bottom: 12%;
+    width: 30%;
+    aspect-ratio: 1;
+  }
+
+  @media (max-width: 56rem) {
+    .cadiz-rejilla {
+      grid-template-columns: 1fr;
+    }
+
+    .cadiz-visual {
+      min-height: 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .cadiz-mapa {
+      position: static;
+      width: min(70%, 18rem);
+      margin-inline: auto;
+    }
+
+    .cadiz-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .cadiz-collage :global(.cadiz-foto) {
+      position: static;
+      width: 100%;
+    }
+
+    .cadiz-collage :global(.cadiz-foto--caleta) {
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 9;
+    }
+
+    .cadiz-collage :global(.cadiz-foto--salinas) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

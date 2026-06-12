@@ -1,0 +1,72 @@
+---
+import Escena from './Escena.astro';
+---
+
+<section class="seccion colabora" id="colabora" aria-labelledby="colabora-titulo">
+  <div class="contenedor colabora-rejilla">
+    <div class="colabora-texto">
+      <p class="etiqueta" data-revela>Creemos algo juntos</p>
+      <h2 class="titular-seccion colabora-titulo" id="colabora-titulo" data-revela>
+        Colaboraciones que encajan en el viaje
+      </h2>
+      <p class="colabora-apoyo" data-revela>
+        Colaboramos con proyectos afines para contar experiencias relevantes, honestas y conectadas
+        con nuestra comunidad.
+      </p>
+      <p class="colabora-accion" data-revela>
+        <a class="boton" href="#" title="La página de colaboraciones queda fuera del prototipo">
+          Hablemos <span class="flecha" aria-hidden="true">→</span>
+        </a>
+      </p>
+    </div>
+    <div class="colabora-visual" data-revela>
+      <Escena
+        nombre="colabora"
+        clase="colabora-escena"
+        nota="Foto prevista: detalle de libreta y mapa preparando una ruta; la línea une dos puntos que se encuentran"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Fondo arena dorada muy suave: presencia profesional sin romper la confianza editorial */
+  .colabora {
+    background: var(--arena-suave);
+  }
+
+  .colabora-rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .colabora-titulo {
+    margin-top: 1.2rem;
+    max-width: 13em;
+  }
+
+  .colabora-apoyo {
+    margin-top: 1.4rem;
+    font-size: var(--escala-detalle);
+    line-height: 1.6;
+    max-width: 30rem;
+    color: var(--azul);
+  }
+
+  .colabora-accion {
+    margin-top: 2.2rem;
+  }
+
+  .colabora-rejilla :global(.colabora-escena) {
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 56rem) {
+    .colabora-rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

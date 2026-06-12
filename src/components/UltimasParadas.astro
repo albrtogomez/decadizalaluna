@@ -1,0 +1,105 @@
+---
+import Escena from './Escena.astro';
+import { publicacionesRecientes } from '../data/portada';
+---
+
+<section class="seccion paradas" id="paradas" aria-labelledby="paradas-titulo">
+  <div class="contenedor">
+    <header class="seccion-cabecera" data-revela>
+      <div class="paradas-encabezado">
+        <p class="etiqueta">El cuaderno sigue en marcha</p>
+        <h2 class="titular-seccion titular-seccion--menor" id="paradas-titulo">Últimas paradas</h2>
+      </div>
+      <a class="enlace-ruta" href="#" title="El cuaderno completo queda fuera del prototipo">
+        Ir al cuaderno <span class="flecha" aria-hidden="true">→</span>
+      </a>
+    </header>
+
+    <ul class="paradas-lista">
+      {
+        publicacionesRecientes.map((publicacion) => (
+          <li class="parada" data-revela>
+            <a class="parada-enlace" href="#" title="El artículo queda fuera del prototipo">
+              <span class="parada-miniatura">
+                <Escena nombre={publicacion.escena} nota={publicacion.notaFoto} clase="parada-escena" />
+              </span>
+              <span class="parada-info">
+                <span class="categoria">{publicacion.categoria}</span>
+                <span class="parada-titulo">{publicacion.titulo}</span>
+                <time class="parada-fecha" datetime={publicacion.fecha}>
+                  {publicacion.fechaLegible}
+                </time>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .paradas-encabezado {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .paradas-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .parada-enlace {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    text-decoration: none;
+    padding: 0.6rem;
+    margin: -0.6rem;
+    border-radius: 10px;
+    transition: background-color 0.25s ease;
+  }
+
+  .parada-enlace:hover {
+    background: rgba(217, 185, 120, 0.14);
+  }
+
+  .parada-miniatura {
+    flex: none;
+    width: 6rem;
+  }
+
+  .parada-enlace :global(.parada-escena) {
+    aspect-ratio: 1;
+    border-radius: 8px;
+  }
+
+  .parada-info {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .parada-titulo {
+    font-family: var(--fuente-titular);
+    font-size: 1.08rem;
+    line-height: 1.3;
+    font-weight: 520;
+    transition: color 0.25s ease;
+  }
+
+  .parada-enlace:hover .parada-titulo {
+    color: var(--coral);
+  }
+
+  .parada-fecha {
+    font-size: 0.8rem;
+    color: var(--azul-suave);
+  }
+
+  @media (max-width: 56rem) {
+    .paradas-lista {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

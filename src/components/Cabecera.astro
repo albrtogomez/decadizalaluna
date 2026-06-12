@@ -1,0 +1,262 @@
+---
+import Logotipo from './Logotipo.astro';
+import { navegacionEditorial, enlaceColabora } from '../data/portada';
+---
+
+<header class="cabecera" id="cabecera">
+  <div class="cabecera-interior">
+    <Logotipo />
+    <button
+      class="nav-conmutador"
+      id="nav-conmutador"
+      aria-expanded="false"
+      aria-controls="panel-navegacion"
+    >
+      <span class="oculto-visual">Abrir o cerrar la navegación</span>
+      <span class="nav-conmutador-linea" aria-hidden="true"></span>
+      <span class="nav-conmutador-linea" aria-hidden="true"></span>
+    </button>
+    <nav class="navegacion" id="panel-navegacion" aria-label="Navegación principal">
+      <ul class="nav-grupo">
+        {
+          navegacionEditorial.map((enlace) => (
+            <li>
+              <a class="nav-enlace" href={enlace.href}>
+                {enlace.etiqueta}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="nav-secundaria">
+        <a
+          class="nav-busqueda"
+          href="#pie"
+          aria-label="Buscar en el cuaderno (la búsqueda queda fuera del prototipo)"
+        >
+          <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+            <circle cx="9.5" cy="9.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M14.5 14.5 L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </a>
+        <a class="nav-colabora" href={enlaceColabora.href}>
+          {enlaceColabora.etiqueta} <span class="flecha" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .cabecera {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+  }
+
+  .cabecera-interior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    width: min(100% - 2 * var(--margen-pagina), var(--ancho-maximo));
+    margin-inline: auto;
+    padding-block: 1.4rem;
+    transition: padding 0.35s ease;
+  }
+
+  .cabecera--compacta {
+    background: rgba(243, 237, 225, 0.92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 var(--linea);
+  }
+
+  .cabecera--compacta .cabecera-interior {
+    padding-block: 0.7rem;
+  }
+
+  .navegacion {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .nav-grupo {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  .nav-enlace {
+    font-size: 0.92rem;
+    font-weight: 550;
+    text-decoration: none;
+    padding-block: 0.3rem;
+    background-image: linear-gradient(var(--azul), var(--azul));
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    transition: background-size 0.3s ease;
+  }
+
+  .nav-enlace:hover {
+    background-size: 100% 2px;
+  }
+
+  .nav-secundaria {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    /* Colabora vive separado del grupo editorial */
+    border-left: 1px solid var(--linea);
+    padding-left: 1.8rem;
+  }
+
+  .nav-busqueda {
+    display: inline-flex;
+    padding: 0.3rem;
+    color: var(--azul);
+    opacity: 0.75;
+    transition: opacity 0.25s ease;
+  }
+
+  .nav-busqueda:hover {
+    opacity: 1;
+  }
+
+  .nav-busqueda svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .nav-colabora {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 620;
+    text-decoration: none;
+    padding-bottom: 0.2rem;
+    background-image: linear-gradient(var(--coral), var(--coral));
+    background-repeat: no-repeat;
+    background-size: 100% 2px;
+    background-position: 0 100%;
+  }
+
+  .nav-colabora .flecha {
+    transition: transform 0.25s ease;
+  }
+
+  .nav-colabora:hover .flecha {
+    transform: translateX(4px);
+  }
+
+  .nav-conmutador {
+    display: none;
+    position: relative;
+    z-index: 60;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .nav-conmutador-linea {
+    width: 1.5rem;
+    height: 2px;
+    background: var(--azul);
+    border-radius: 2px;
+    transition: transform 0.3s ease;
+  }
+
+  @media (max-width: 56rem) {
+    .nav-conmutador {
+      display: flex;
+    }
+
+    .navegacion {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3rem;
+      padding: var(--margen-pagina);
+      background: var(--caliza);
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .cabecera--abierta .navegacion {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .cabecera--abierta .nav-conmutador-linea:first-child {
+      transform: translateY(0.32rem) rotate(45deg);
+    }
+
+    .cabecera--abierta .nav-conmutador-linea:last-child {
+      transform: translateY(-0.32rem) rotate(-45deg);
+    }
+
+    .nav-grupo {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.4rem;
+    }
+
+    .nav-enlace {
+      font-family: var(--fuente-titular);
+      font-size: 1.6rem;
+      font-weight: 500;
+    }
+
+    .nav-secundaria {
+      border-left: 0;
+      border-top: 1px solid var(--linea);
+      padding-left: 0;
+      padding-top: 2rem;
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const cabecera = document.getElementById('cabecera');
+  const conmutador = document.getElementById('nav-conmutador');
+  const panel = document.getElementById('panel-navegacion');
+
+  if (cabecera && conmutador && panel) {
+    const actualizarFondo = () => {
+      cabecera.classList.toggle('cabecera--compacta', window.scrollY > 40);
+    };
+    actualizarFondo();
+    window.addEventListener('scroll', actualizarFondo, { passive: true });
+
+    const cerrar = () => {
+      cabecera.classList.remove('cabecera--abierta');
+      conmutador.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
+
+    conmutador.addEventListener('click', () => {
+      const abierta = cabecera.classList.toggle('cabecera--abierta');
+      conmutador.setAttribute('aria-expanded', String(abierta));
+      document.body.style.overflow = abierta ? 'hidden' : '';
+    });
+
+    panel.addEventListener('click', (evento) => {
+      if (evento.target instanceof Element && evento.target.closest('a')) cerrar();
+    });
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape') cerrar();
+    });
+  }
+</script>

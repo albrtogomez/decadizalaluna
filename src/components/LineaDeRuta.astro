@@ -1,0 +1,33 @@
+---
+/**
+ * Firma gráfica de la portada: la línea de ruta que acompaña el
+ * desplazamiento. El trazado se calcula en src/scripts/animaciones.ts a
+ * partir de puntos anclados a cada sección; las secciones con fondo sólido
+ * (Cádiz, Colabora) la ocultan a su paso para no atravesar zonas densas.
+ * En móvil se simplifica: solo quedan los gestos locales de cada sección.
+ */
+---
+
+<svg class="linea-ruta" id="linea-ruta" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="linea-ruta-mascara" maskUnits="userSpaceOnUse">
+      <path
+        id="linea-ruta-revelado"
+        fill="none"
+        stroke="#fff"
+        stroke-width="16"
+        stroke-linecap="round"
+      />
+    </mask>
+  </defs>
+  <path
+    id="linea-ruta-trazo"
+    fill="none"
+    stroke="#173B4D"
+    stroke-opacity="0.34"
+    stroke-width="2.5"
+    stroke-dasharray="0.5 11"
+    stroke-linecap="round"
+    mask="url(#linea-ruta-mascara)"
+  />
+</svg>

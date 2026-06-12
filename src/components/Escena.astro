@@ -1,0 +1,22 @@
+---
+import { escenas } from '../data/escenas';
+
+interface Props {
+  /** Clave de la escena en src/data/escenas.ts */
+  nombre: string;
+  /** Intención de la fotografía real que sustituirá a la escena (visible al pasar el cursor). */
+  nota?: string;
+  clase?: string;
+}
+
+const { nombre, nota, clase = '' } = Astro.props;
+const svg = escenas[nombre];
+if (!svg) {
+  throw new Error(`Escena desconocida: ${nombre}`);
+}
+---
+
+<figure class:list={['escena', clase]}>
+  <div class="escena-svg" set:html={svg} />
+  {nota && <figcaption class="escena-nota">{nota}</figcaption>}
+</figure>

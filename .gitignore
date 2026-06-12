@@ -1,0 +1,20 @@
+# build
+dist/
+.astro/
+
+# capturas de verificación visual
+capturas/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment
+.env
+.env.production
+
+# os
+.DS_Store
+Thumbs.db

@@ -1,0 +1,78 @@
+---
+import { redes } from '../data/portada';
+---
+
+<section class="seccion redes" id="redes" aria-labelledby="redes-titulo">
+  <div class="contenedor redes-interior">
+    <svg class="redes-gesto" viewBox="0 0 180 36" aria-hidden="true" focusable="false">
+      <path
+        data-dibuja
+        d="M4 28 Q40 8 86 18 Q132 28 168 12"
+        fill="none"
+        stroke="#E9785D"
+        stroke-width="3"
+        stroke-linecap="round"></path>
+      <circle cx="174" cy="11" r="4" fill="#173B4D"></circle>
+    </svg>
+    <h2 class="redes-titulo" id="redes-titulo" data-revela>
+      El viaje continúa <em>en el día a día</em>.
+    </h2>
+    <p class="redes-apoyo" data-revela>
+      Síguenos para acompañarnos entre rutas, novedades y pequeñas historias del camino.
+    </p>
+    <ul class="redes-enlaces" data-revela>
+      {
+        redes.map((red) => (
+          <li>
+            <a class="enlace-ruta" href={red.href} target="_blank" rel="noopener">
+              {red.etiqueta} <span class="flecha" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Composición tipográfica, amplia y luminosa, antesala del pie azul */
+  .redes {
+    padding-block: clamp(6rem, 14vh, 10rem);
+  }
+
+  .redes-interior {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .redes-gesto {
+    width: clamp(8rem, 14vw, 11rem);
+  }
+
+  .redes-titulo {
+    font-size: var(--escala-seccion);
+    max-width: 16em;
+  }
+
+  .redes-titulo em {
+    font-style: italic;
+    font-variation-settings: 'opsz' 72, 'SOFT' 70, 'WONK' 1;
+  }
+
+  .redes-apoyo {
+    max-width: 30rem;
+    color: var(--azul-suave);
+  }
+
+  .redes-enlaces {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .redes-enlaces a {
+    font-size: 1.05rem;
+  }
+</style>

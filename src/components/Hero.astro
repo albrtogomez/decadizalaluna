@@ -1,0 +1,138 @@
+---
+import Escena from './Escena.astro';
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-titulo">
+  <Escena
+    nombre="hero"
+    clase="hero-escena"
+    nota="Foto prevista: paisaje atlántico en hora dorada, autocaravana integrada en una escena de llegada, sin personas"
+  />
+  <div class="hero-velo" aria-hidden="true"></div>
+  <div class="hero-contenido">
+    <p class="etiqueta hero-etiqueta" data-hero-seq>El sur como punto de partida</p>
+    <h1 class="hero-titulo" id="hero-titulo">
+      <span class="hero-linea" data-hero-seq>La próxima aventura</span>
+      <span class="hero-linea hero-linea--sangrada" data-hero-seq>empieza <em>aquí</em></span>
+    </h1>
+    <p class="hero-apoyo" data-hero-seq>
+      Compartimos lugares, rutas y consejos reales para ayudarte a disfrutar más de cada viaje en
+      familia.
+    </p>
+    <p class="hero-accion" data-hero-seq>
+      <a class="boton" href="#rutas">
+        Encuentra tu próximo viaje <span class="flecha" aria-hidden="true">→</span>
+      </a>
+    </p>
+  </div>
+  <div class="hero-cue" aria-hidden="true" data-hero-seq>
+    <svg viewBox="0 0 12 64" focusable="false">
+      <path
+        d="M6 2 V46"
+        stroke="#173B4D"
+        stroke-width="2.5"
+        stroke-dasharray="0.5 9"
+        stroke-linecap="round"
+        fill="none"></path>
+      <circle cx="6" cy="57" r="4.5" fill="#E9785D"></circle>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 94svh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero :global(.hero-escena) {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+  }
+
+  .hero-velo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      rgba(243, 237, 225, 0.72) 0%,
+      rgba(243, 237, 225, 0.28) 38%,
+      rgba(243, 237, 225, 0) 62%
+    );
+    pointer-events: none;
+  }
+
+  .hero-contenido {
+    position: relative;
+    width: min(100% - 2 * var(--margen-pagina), var(--ancho-maximo));
+    margin-inline: auto;
+    padding-block: clamp(7rem, 16vh, 10rem) clamp(5rem, 12vh, 8rem);
+    max-width: none;
+  }
+
+  .hero-etiqueta {
+    color: var(--azul);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-titulo {
+    font-size: var(--escala-hero);
+    max-width: 12em;
+  }
+
+  .hero-linea {
+    display: block;
+  }
+
+  /* Asimetría controlada: la segunda línea entra descentrada */
+  .hero-linea--sangrada {
+    margin-left: clamp(1.5rem, 7vw, 6.5rem);
+  }
+
+  .hero-linea em {
+    font-style: italic;
+    font-variation-settings: 'opsz' 72, 'SOFT' 70, 'WONK' 1;
+  }
+
+  .hero-apoyo {
+    max-width: 30rem;
+    margin-top: 1.75rem;
+    font-size: var(--escala-detalle);
+    line-height: 1.6;
+  }
+
+  .hero-accion {
+    margin-top: 2.5rem;
+  }
+
+  /* La línea de ruta nace discretamente al final del hero */
+  .hero-cue {
+    position: absolute;
+    left: clamp(1.25rem, 30vw, 30%);
+    bottom: 1.25rem;
+    width: 12px;
+  }
+
+  @media (max-width: 56rem) {
+    .hero {
+      min-height: 88svh;
+    }
+
+    .hero-velo {
+      background: linear-gradient(
+        180deg,
+        rgba(243, 237, 225, 0.78) 0%,
+        rgba(243, 237, 225, 0.3) 55%,
+        rgba(243, 237, 225, 0) 80%
+      );
+    }
+
+    .hero-cue {
+      left: var(--margen-pagina);
+    }
+  }
+</style>

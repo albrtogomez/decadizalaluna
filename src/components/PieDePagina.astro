@@ -1,0 +1,215 @@
+---
+import Logotipo from './Logotipo.astro';
+import { navegacionEditorial, enlaceColabora, redes } from '../data/portada';
+
+const explora = navegacionEditorial.filter((enlace) => enlace.etiqueta !== 'Nosotros');
+const nosotros = navegacionEditorial.find((enlace) => enlace.etiqueta === 'Nosotros');
+---
+
+<footer class="pie" id="pie">
+  <div class="contenedor">
+    <div class="pie-superior">
+      <div class="pie-marca">
+        <Logotipo tono="caliza" />
+        <p class="pie-eco">El sur como punto de partida</p>
+      </div>
+      <svg class="pie-luna" viewBox="0 0 240 96" aria-hidden="true" focusable="false">
+        <path
+          data-dibuja
+          d="M6 82 Q64 74 102 56 Q138 38 158 40"
+          fill="none"
+          stroke="#F3EDE1"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          opacity="0.7"></path>
+        <path
+          data-dibuja
+          d="M196 14 A30 30 0 1 0 196 78 A37 37 0 0 1 196 14 Z"
+          fill="none"
+          stroke="#F3EDE1"
+          stroke-width="2.5"
+          stroke-linejoin="round"></path>
+      </svg>
+    </div>
+
+    <div class="pie-grupos">
+      <nav class="pie-grupo" aria-labelledby="pie-explora">
+        <h3 class="pie-grupo-titulo" id="pie-explora">Explora</h3>
+        <ul>
+          {
+            explora.map((enlace) => (
+              <li>
+                <a class="pie-enlace" href={enlace.href}>
+                  {enlace.etiqueta === 'Descubrir Cádiz' ? 'Cádiz' : enlace.etiqueta}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav class="pie-grupo" aria-labelledby="pie-proyecto">
+        <h3 class="pie-grupo-titulo" id="pie-proyecto">Proyecto</h3>
+        <ul>
+          {nosotros && (
+            <li>
+              <a class="pie-enlace" href={nosotros.href}>{nosotros.etiqueta}</a>
+            </li>
+          )}
+          <li><a class="pie-enlace" href={enlaceColabora.href}>{enlaceColabora.etiqueta}</a></li>
+        </ul>
+      </nav>
+      <nav class="pie-grupo" aria-labelledby="pie-siguenos">
+        <h3 class="pie-grupo-titulo" id="pie-siguenos">Síguenos</h3>
+        <ul>
+          {
+            redes.map((red) => (
+              <li>
+                <a class="pie-enlace" href={red.href} target="_blank" rel="noopener">
+                  {red.etiqueta}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="pie-grupo pie-buscar">
+        <a
+          class="pie-enlace pie-enlace--buscar"
+          href="#"
+          title="La búsqueda queda fuera del prototipo"
+        >
+          <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+            <circle cx="9.5" cy="9.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M14.5 14.5 L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          Buscar en el cuaderno
+        </a>
+      </div>
+    </div>
+
+    <div class="pie-legal">
+      <p>© 2026 De Cádiz a la Luna · Hecho desde Cádiz</p>
+      <ul class="pie-legal-enlaces">
+        <li><a class="pie-enlace" href="#" title="Página legal fuera del prototipo">Aviso legal</a></li>
+        <li><a class="pie-enlace" href="#" title="Página legal fuera del prototipo">Privacidad</a></li>
+        <li><a class="pie-enlace" href="#" title="Página legal fuera del prototipo">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    position: relative;
+    z-index: 1;
+    background: var(--azul);
+    color: var(--caliza);
+    padding-block: clamp(4rem, 8vh, 6rem) 2.5rem;
+  }
+
+  .pie-superior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(243, 237, 225, 0.18);
+  }
+
+  .pie-marca {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .pie-eco {
+    font-family: var(--fuente-titular);
+    font-style: italic;
+    font-variation-settings: 'opsz' 40, 'SOFT' 60, 'WONK' 1;
+    font-size: 1.05rem;
+    color: rgba(243, 237, 225, 0.75);
+  }
+
+  /* La línea de ruta termina convertida en luna creciente */
+  .pie-luna {
+    width: clamp(10rem, 18vw, 14rem);
+  }
+
+  .pie-grupos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 2rem;
+    padding-block: 3rem;
+  }
+
+  .pie-grupo-titulo {
+    font-family: var(--fuente-texto);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--salina);
+    margin-bottom: 1rem;
+  }
+
+  .pie-grupo ul {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .pie-enlace {
+    color: rgba(243, 237, 225, 0.88);
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding-bottom: 0.15rem;
+    background-image: linear-gradient(var(--coral), var(--coral));
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    transition: background-size 0.3s ease, color 0.25s ease;
+  }
+
+  .pie-enlace:hover {
+    color: var(--caliza);
+    background-size: 100% 2px;
+  }
+
+  .pie-enlace--buscar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .pie-enlace--buscar svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .pie-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid rgba(243, 237, 225, 0.18);
+    font-size: 0.82rem;
+    color: rgba(243, 237, 225, 0.6);
+  }
+
+  .pie-legal-enlaces {
+    display: flex;
+    gap: 1.4rem;
+  }
+
+  .pie-legal .pie-enlace {
+    font-size: 0.82rem;
+    color: rgba(243, 237, 225, 0.6);
+  }
+
+  @media (max-width: 56rem) {
+    .pie-grupos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

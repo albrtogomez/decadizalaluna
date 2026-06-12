@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import LineaDeRuta from '../components/LineaDeRuta.astro';
+import Hero from '../components/Hero.astro';
+import RutasPrincipales from '../components/RutasPrincipales.astro';
+import EmpiezaPorAqui from '../components/EmpiezaPorAqui.astro';
+import SeccionCadiz from '../components/SeccionCadiz.astro';
+import FranjaLaura from '../components/FranjaLaura.astro';
+import UltimasParadas from '../components/UltimasParadas.astro';
+import InvitacionColaborar from '../components/InvitacionColaborar.astro';
+import ConexionRedes from '../components/ConexionRedes.astro';
+import PieDePagina from '../components/PieDePagina.astro';
+---
+
+<Base
+  titulo="De Cádiz a la Luna — Rutas reales para familias viajeras"
+  descripcion="Autocaravana, escapadas, planes con niños y todo lo que nos habría gustado saber antes de ir. Rutas reales para familias viajeras, con el sur como punto de partida."
+>
+  <Cabecera />
+  <main id="contenido" class="pagina">
+    <LineaDeRuta />
+    <Hero />
+    <RutasPrincipales />
+    <EmpiezaPorAqui />
+    <SeccionCadiz />
+    <FranjaLaura />
+    <UltimasParadas />
+    <InvitacionColaborar />
+    <ConexionRedes />
+  </main>
+  <PieDePagina />
+</Base>
+
+<style>
+  .pagina {
+    position: relative;
+    overflow: clip;
+  }
+</style>

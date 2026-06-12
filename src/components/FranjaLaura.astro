@@ -1,0 +1,93 @@
+---
+import Escena from './Escena.astro';
+---
+
+<section class="seccion laura" id="laura" aria-labelledby="laura-firma">
+  <div class="contenedor laura-rejilla">
+    <div class="laura-retrato-marco" data-revela>
+      <Escena
+        nombre="laura"
+        clase="laura-retrato"
+        nota="Foto prevista: retrato natural de Laura en contexto de viaje, sin niños identificables"
+      />
+    </div>
+    <figure class="laura-cita" data-revela>
+      <blockquote>
+        <p>
+          «Detrás de cada recomendación hay un lugar vivido, una decisión en familia y algo que
+          merece la pena compartir.»
+        </p>
+      </blockquote>
+      <figcaption class="laura-firma" id="laura-firma">
+        Laura · De Cádiz a la Luna
+        <span class="laura-rol">Portavoz de este proyecto familiar</span>
+      </figcaption>
+      <p class="laura-enlace">
+        <a class="enlace-ruta" href="#" title="La página Nosotros queda fuera del prototipo">
+          Nuestra historia <span class="flecha" aria-hidden="true">→</span>
+        </a>
+      </p>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .laura-rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+
+  .laura-retrato-marco {
+    max-width: 22rem;
+  }
+
+  /* Arco editorial: el retrato rompe suavemente la cuadrícula */
+  .laura-rejilla :global(.laura-retrato) {
+    aspect-ratio: 4 / 5;
+    border-radius: 50% 50% 8px 8px / 38% 38% 8px 8px;
+  }
+
+  .laura-cita blockquote {
+    margin: 0;
+  }
+
+  .laura-cita blockquote p {
+    font-family: var(--fuente-titular);
+    font-style: italic;
+    font-variation-settings: 'opsz' 60, 'SOFT' 50, 'WONK' 1;
+    font-size: var(--escala-bloque);
+    line-height: 1.3;
+    max-width: 24em;
+    text-wrap: balance;
+  }
+
+  .laura-firma {
+    margin-top: 1.6rem;
+    font-weight: 650;
+    font-size: 0.95rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .laura-rol {
+    font-weight: 450;
+    font-size: 0.85rem;
+    color: var(--azul-suave);
+  }
+
+  .laura-enlace {
+    margin-top: 1.4rem;
+  }
+
+  @media (max-width: 56rem) {
+    .laura-rejilla {
+      grid-template-columns: 1fr;
+    }
+
+    .laura-retrato-marco {
+      max-width: 16rem;
+    }
+  }
+</style>
