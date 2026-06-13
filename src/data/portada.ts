@@ -100,7 +100,7 @@ export const contenidosDestacados: ContenidoDestacado[] = [
     categoria: 'Autocaravana',
     valor: 'Qué encontramos al llegar, qué funciona bien y qué nos habría gustado saber antes de pasar la noche.',
     escena: 'area-campillos',
-    notaFoto: 'Foto prevista: área junto a la laguna con olivos y luz de última hora',
+    notaFoto: 'Foto prevista: área urbana asfaltada con varias autocaravanas aparcadas',
   },
 ];
 

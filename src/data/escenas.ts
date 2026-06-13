@@ -1,15 +1,11 @@
 /**
- * Escenas editoriales: marcadores de posición de la fotografía real.
+ * Escenas editoriales provisionales para fotografías todavía pendientes.
  *
- * El prototipo aún no cuenta con el archivo fotográfico definitivo, así que
- * cada escena traduce a vector la intención de la foto prevista siguiendo la
- * dirección fotográfica del documento de diseño: luz dorada contenida, azules
- * profundos, verdes apagados, espacio negativo y grano muy sutil. Ninguna
- * escena muestra personas; la presencia familiar protegida se mantiene también
- * en los marcadores de posición (Laura aparece de espaldas, sin rostro).
+ * Escena.astro utiliza la fotografía optimizada cuando existe un archivo con
+ * la clave solicitada y recurre a estos SVG para las imágenes aún no recibidas.
  *
- * Cuando exista fotografía real servida desde Directus/MinIO (ADR 0001/0002),
- * estas escenas se sustituirán por imágenes optimizadas en el build.
+ * En la plataforma definitiva, los recursos se servirán desde Directus/MinIO
+ * (ADR 0001/0002).
  */
 
 const AZUL = '#173B4D';

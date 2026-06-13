@@ -1,22 +1,105 @@
 ---
+import { Image } from 'astro:assets';
 import { escenas } from '../data/escenas';
+import aparcarBahia from '../assets/fotografias/portada/aparcar-bahia.png';
+import cadizCaleta from '../assets/fotografias/portada/cadiz-caleta.png';
+import cadizPueblo from '../assets/fotografias/portada/cadiz-pueblo.png';
+import cadizSalinas from '../assets/fotografias/portada/cadiz-salinas.png';
+import colabora from '../assets/fotografias/portada/colabora.png';
+import comerDisney from '../assets/fotografias/portada/comer-disney.png';
+import laura from '../assets/fotografias/portada/laura.png';
+import paradaTorunos from '../assets/fotografias/portada/parada-torunos.png';
+import paradaVejer from '../assets/fotografias/portada/parada-vejer.png';
+import playasNinos from '../assets/fotografias/portada/playas-ninos.png';
+import rutaAutocaravana from '../assets/fotografias/portada/ruta-autocaravana.png';
+import rutaDisney from '../assets/fotografias/portada/ruta-disney.png';
+import rutaNinos from '../assets/fotografias/portada/ruta-ninos.png';
 
 interface Props {
-  /** Clave de la escena en src/data/escenas.ts */
+  /** Clave de la fotografía o de su escena provisional. */
   nombre: string;
-  /** Intención de la fotografía real que sustituirá a la escena (visible al pasar el cursor). */
+  /** Intención de la fotografía pendiente, visible solo en escenas provisionales. */
   nota?: string;
   clase?: string;
 }
 
+const fotografias = {
+  'ruta-autocaravana': {
+    src: rutaAutocaravana,
+    alt: 'Autocaravana viajando por una carretera secundaria entre campos al atardecer',
+  },
+  'ruta-ninos': {
+    src: rutaNinos,
+    alt: 'Cometa y juegos infantiles junto a la orilla de una playa de Cádiz',
+  },
+  'ruta-disney': {
+    src: rutaDisney,
+    alt: 'Castillo de Disneyland Paris iluminado durante la hora azul',
+  },
+  'aparcar-bahia': {
+    src: aparcarBahia,
+    alt: 'Autocaravana aparcada junto a la bahía de Cádiz con veleros al fondo',
+  },
+  'playas-ninos': {
+    src: playasNinos,
+    alt: 'Sombrilla y juegos sobre la arena de una playa tranquila de Cádiz',
+  },
+  'comer-disney': {
+    src: comerDisney,
+    alt: 'Desayuno servido en una mesa durante un viaje a Disneyland Paris',
+  },
+  'cadiz-caleta': {
+    src: cadizCaleta,
+    alt: 'Barcas en La Caleta con la silueta histórica de Cádiz al fondo',
+  },
+  'cadiz-pueblo': {
+    src: cadizPueblo,
+    alt: 'Pueblo blanco de Cádiz extendido sobre una ladera',
+  },
+  'cadiz-salinas': {
+    src: cadizSalinas,
+    alt: 'Salinas de la bahía de Cádiz con montones de sal blanca',
+  },
+  laura: {
+    src: laura,
+    alt: 'Retrato de Laura junto a la costa atlántica',
+  },
+  'parada-torunos': {
+    src: paradaTorunos,
+    alt: 'Pasarela de madera sobre la marisma del parque de Los Toruños',
+  },
+  'parada-vejer': {
+    src: paradaVejer,
+    alt: 'Calle encalada de Vejer de la Frontera con una buganvilla',
+  },
+  colabora: {
+    src: colabora,
+    alt: 'Mesa con libreta, mapa y cámara para preparar una ruta',
+  },
+} as const;
+
 const { nombre, nota, clase = '' } = Astro.props;
+const fotografia = fotografias[nombre as keyof typeof fotografias];
 const svg = escenas[nombre];
-if (!svg) {
+if (!fotografia && !svg) {
   throw new Error(`Escena desconocida: ${nombre}`);
 }
 ---
 
 <figure class:list={['escena', clase]}>
-  <div class="escena-svg" set:html={svg} />
-  {nota && <figcaption class="escena-nota">{nota}</figcaption>}
+  {
+    fotografia ? (
+      <Image
+        src={fotografia.src}
+        alt={fotografia.alt}
+        class="escena-imagen"
+        format="webp"
+        quality={82}
+        loading="lazy"
+      />
+    ) : (
+      <div class="escena-svg" set:html={svg} />
+    )
+  }
+  {!fotografia && nota && <figcaption class="escena-nota">{nota}</figcaption>}
 </figure>
