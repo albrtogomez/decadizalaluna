@@ -1,12 +1,17 @@
 ---
-import Escena from './Escena.astro';
+import { Image } from 'astro:assets';
+import hero from '../assets/fotografias/portada/hero.png';
 ---
 
 <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-  <Escena
-    nombre="hero"
-    clase="hero-escena"
-    nota="Foto prevista: paisaje atlántico en hora dorada, autocaravana integrada en una escena de llegada, sin personas"
+  <Image
+    src={hero}
+    alt="Autocaravana estacionada junto a la costa atlántica al atardecer"
+    class="hero-imagen"
+    format="webp"
+    quality={85}
+    loading="eager"
+    fetchpriority="high"
   />
   <div class="hero-velo" aria-hidden="true"></div>
   <div class="hero-contenido">
@@ -48,10 +53,13 @@ import Escena from './Escena.astro';
     align-items: center;
   }
 
-  .hero :global(.hero-escena) {
+  .hero :global(.hero-imagen) {
     position: absolute;
     inset: 0;
-    border-radius: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 
   .hero-velo {
