@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Etiqueta from './Etiqueta.astro';
 import hero from '../assets/fotografias/portada/hero.png';
 ---
 
@@ -15,7 +16,9 @@ import hero from '../assets/fotografias/portada/hero.png';
   />
   <div class="hero-velo" aria-hidden="true"></div>
   <div class="hero-contenido">
-    <p class="etiqueta hero-etiqueta" data-hero-seq>El sur como punto de partida</p>
+    <Etiqueta variante="recorrido" class="hero-etiqueta" data-hero-seq>
+      El sur como punto de partida
+    </Etiqueta>
     <h1 class="hero-titulo" id="hero-titulo">
       <span class="hero-linea" data-hero-seq>La próxima aventura</span>
       <span class="hero-linea hero-linea--sangrada" data-hero-seq>empieza <em>aquí</em></span>
@@ -84,7 +87,8 @@ import hero from '../assets/fotografias/portada/hero.png';
     max-width: none;
   }
 
-  .hero-etiqueta {
+  /* La etiqueta la renderiza Etiqueta.astro: se alcanza con :global, como la imagen */
+  .hero :global(.hero-etiqueta) {
     color: var(--azul);
     margin-bottom: 1.5rem;
   }

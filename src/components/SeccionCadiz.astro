@@ -1,12 +1,13 @@
 ---
 import Escena from './Escena.astro';
+import Etiqueta from './Etiqueta.astro';
 ---
 
 <section class="seccion cadiz" id="cadiz" aria-labelledby="cadiz-titulo">
   <div class="cadiz-velo" aria-hidden="true" data-cadiz-velo></div>
   <div class="contenedor cadiz-rejilla">
     <div class="cadiz-texto">
-      <p class="etiqueta cadiz-etiqueta" data-revela>Nuestro punto de partida</p>
+      <Etiqueta class="cadiz-etiqueta" data-revela>Nuestro punto de partida</Etiqueta>
       <h2 class="titular-seccion cadiz-titulo" id="cadiz-titulo" data-revela>
         Cádiz se descubre <em>sin prisa</em>
       </h2>
@@ -95,7 +96,8 @@ import Escena from './Escena.astro';
     align-items: center;
   }
 
-  .cadiz-etiqueta {
+  /* La etiqueta la renderiza Etiqueta.astro: se alcanza con :global */
+  .cadiz :global(.cadiz-etiqueta) {
     color: var(--salina);
   }
 

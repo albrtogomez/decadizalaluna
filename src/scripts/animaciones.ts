@@ -147,6 +147,7 @@ function crearHitos(
     marca.setAttribute('fill', '#F3EDE1');
     marca.setAttribute('stroke', '#E9785D');
     marca.setAttribute('stroke-width', '2.5');
+    marca.setAttribute('opacity', '0.5');
     envoltura.appendChild(marca);
     grupo.appendChild(envoltura);
     if (!sinMovimiento) gsap.set(marca, { scale: 0, transformOrigin: 'center' });
@@ -296,6 +297,42 @@ function prepararDibujos(sinMovimiento: boolean) {
   });
 }
 
+/** Etiquetas de sección: la traza en miniatura se revela al entrar en
+ *  pantalla y sus brotes (hito o viajero) saltan cuando el frente del trazo
+ *  los alcanza, como los hitos de la línea grande. En el hero espera a que
+ *  la secuencia de entrada asiente la etiqueta. Con movimiento reducido el
+ *  gesto queda completo desde el principio. */
+function dibujarEtiquetas(sinMovimiento: boolean) {
+  if (sinMovimiento) return;
+  document.querySelectorAll<SVGSVGElement>('svg[data-etiqueta-gesto]').forEach((gesto) => {
+    const traza = gesto.querySelector('[data-etiqueta-traza]');
+    if (!traza) return;
+    const brotes = gesto.querySelectorAll<SVGGraphicsElement>('[data-etiqueta-brote]');
+    const ancho = gesto.viewBox.baseVal.width || 1;
+    const duracionTraza = 0.8;
+
+    gsap.set(traza, { clipPath: 'inset(-30% 100% -30% 0%)' });
+    gsap.set(brotes, { scale: 0, transformOrigin: 'center' });
+
+    const dibujo = gsap.timeline({
+      delay: gesto.closest('[data-hero-seq]') ? 0.6 : 0,
+      scrollTrigger: { trigger: gesto, start: 'top 86%' },
+    });
+    dibujo.to(traza, {
+      clipPath: 'inset(-30% 0% -30% 0%)',
+      duration: duracionTraza,
+      ease: 'power2.out',
+    });
+    brotes.forEach((brote) => {
+      const caja = brote.getBBox();
+      const alcance = Math.min((caja.x + caja.width / 2) / ancho, 1);
+      // Inversa de power2.out: instante en que el frente del trazo pasa por el brote.
+      const momento = duracionTraza * (1 - Math.sqrt(1 - alcance));
+      dibujo.to(brote, { scale: 1, duration: 0.5, ease: 'back.out(2.4)' }, momento);
+    });
+  });
+}
+
 /** Entrada secuencial del hero (~1,5 s en total). */
 function entradaHero() {
   gsap.from('[data-hero-seq]', {
@@ -359,6 +396,7 @@ export function iniciarAnimaciones() {
 
   construirLineaRuta(sinMovimiento);
   prepararDibujos(sinMovimiento);
+  dibujarEtiquetas(sinMovimiento);
 
   if (!sinMovimiento) {
     entradaHero();

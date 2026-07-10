@@ -32,6 +32,7 @@ The homepage prototype is **fully implemented** (all 9 sections, GSAP animation 
 | `src/data/escenas.ts` | 18 SVG editorial scenes used as photo placeholders |
 | `src/components/Escena.astro` | Renders a named SVG scene with hover tooltip showing photo intent |
 | `src/components/Logotipo.astro` | "De Cádiz a la Luna" with SVG gesture; accepts `tono: 'azul' \| 'caliza'` |
+| `src/components/Etiqueta.astro` | Section kicker with a mini route gesture (SVG): `variante: 'hito'` (default — dashed plan ending in a caliza/coral milestone) or `'recorrido'` (hero only — travelled coral stroke + viajero + plan ahead); trace inherits `currentColor`, drawn on reveal by `dibujarEtiquetas` |
 | `src/components/LineaDeRuta.astro` | SVG overlay for the route line: dashed "plan" path (route ahead; an inverse mask hides it under the travelled part), solid coral "recorrido" revealed on scroll, hito markers and travelling viajero dot; hidden on mobile |
 | `src/components/Cabecera.astro` | Fixed header; transparent → compact on scroll; hamburger mobile nav |
 | `src/components/Hero.astro` | Full-height hero with GSAP stagger entry sequence |
@@ -52,7 +53,8 @@ The homepage prototype is **fully implemented** (all 9 sections, GSAP animation 
 - **`parallax`** — gentle `yPercent` scrub on `[data-parallax]` (Empieza principal photo).
 - **`veloCadiz`** — caliza overlay fades out as the Cádiz section enters, creating the chromatic transition.
 - **`prepararDibujos`** — draws SVG paths with `data-dibuja` (province map contour, footer moon) on viewport entry.
-- **`prefers-reduced-motion`** — all content immediately visible; the route line appears fully drawn with all hitos shown and the viajero hidden; no GSAP timelines run.
+- **`dibujarEtiquetas`** — reveals each kicker's mini route gesture (`[data-etiqueta-gesto]`, rendered by `Etiqueta.astro`) with a left-to-right clip wipe on viewport entry (86%); its brotes (`[data-etiqueta-brote]`: milestone or viajero) pop (`back.out(2.4)`) at the instant the eased wipe front reaches them; the hero gesture waits 0.6 s for the entry sequence.
+- **`prefers-reduced-motion`** — all content immediately visible; the route line appears fully drawn with all hitos shown and the viajero hidden; kicker gestures appear complete; no GSAP timelines run.
 
 ### Photo placeholders
 

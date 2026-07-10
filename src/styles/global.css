@@ -152,7 +152,7 @@ figure {
   transform: none;
 }
 
-/* Etiqueta editorial (kicker) con gesto de línea de ruta */
+/* Etiqueta editorial (kicker); su gesto de ruta en miniatura vive en Etiqueta.astro */
 .etiqueta {
   display: inline-flex;
   align-items: center;
@@ -161,13 +161,6 @@ figure {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-}
-
-.etiqueta::before {
-  content: '';
-  width: 2.2rem;
-  border-top: 2px dashed currentColor;
-  opacity: 0.55;
 }
 
 /* Acción principal: píldora coral */
