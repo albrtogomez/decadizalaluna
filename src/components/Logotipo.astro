@@ -1,6 +1,9 @@
 ---
+import { Image } from 'astro:assets';
+import logoPrueba from '../assets/fotografias/logo/prueba01.png';
+
 interface Props {
-  /** Color del logotipo: azul sobre fondos claros, caliza sobre el pie. */
+  /** Variante visual del logotipo: sin fondo en cabecera, con apoyo claro sobre el pie. */
   tono?: 'azul' | 'caliza';
 }
 
@@ -8,56 +11,56 @@ const { tono = 'azul' } = Astro.props;
 ---
 
 <a href="/" class:list={['logotipo', `logotipo--${tono}`]} aria-label="De Cádiz a la Luna — volver al inicio">
-  <span class="logotipo-texto">De Cádiz a la <em class="logotipo-luna">Luna</em></span>
-  <svg class="logotipo-gesto" viewBox="0 0 58 20" aria-hidden="true" focusable="false">
-    <path
-      d="M2 15 Q16 7 32 11"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-dasharray="0.5 5.5"
-      stroke-linecap="round"
-    />
-    <path d="M46 3 A7 7 0 1 0 46 17 A8.6 8.6 0 0 1 46 3 Z" fill="currentColor" />
-  </svg>
+  <Image
+    class="logotipo-imagen"
+    src={logoPrueba}
+    alt=""
+    widths={[180, 240, 320, 420]}
+    sizes="(max-width: 56rem) 10rem, 14rem"
+    loading="eager"
+    decoding="async"
+  />
 </a>
 
 <style>
   .logotipo {
     display: inline-flex;
-    align-items: baseline;
-    gap: 0.5rem;
+    align-items: center;
+    flex: none;
     text-decoration: none;
     line-height: 1;
+    border-radius: 6px;
   }
 
   .logotipo--azul {
-    color: var(--azul);
+    color: inherit;
   }
 
   .logotipo--caliza {
-    color: var(--caliza);
+    padding: 0.35rem 0.45rem;
+    background: rgba(243, 237, 225, 0.94);
+    box-shadow: 0 14px 28px -24px rgba(0, 0, 0, 0.45);
   }
 
-  .logotipo-texto {
-    font-family: var(--fuente-titular);
-    font-variation-settings: 'opsz' 40, 'SOFT' 30, 'WONK' 0;
-    font-size: 1.35rem;
-    font-weight: 560;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-
-  .logotipo-luna {
-    font-style: italic;
-    font-variation-settings: 'opsz' 40, 'SOFT' 60, 'WONK' 1;
-    font-weight: 620;
-  }
-
-  .logotipo-gesto {
-    width: 2.4rem;
+  .logotipo-imagen {
+    width: clamp(10.5rem, 16vw, 14rem);
     height: auto;
+    max-width: 48vw;
     flex: none;
-    transform: translateY(0.1rem);
+  }
+
+  .logotipo--caliza .logotipo-imagen {
+    width: clamp(12rem, 22vw, 18rem);
+    max-width: 78vw;
+  }
+
+  @media (max-width: 56rem) {
+    .logotipo-imagen {
+      width: min(10rem, 48vw);
+    }
+
+    .logotipo--caliza .logotipo-imagen {
+      width: min(12rem, 70vw);
+    }
   }
 </style>
