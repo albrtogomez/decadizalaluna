@@ -250,7 +250,7 @@ La composición incluirá:
 
 La cita será:
 
-> Detrás de cada recomendación hay un lugar vivido, una decisión en familia y algo que merece la pena compartir.
+> Un destino puede durar unos días; un recuerdo en familia puede quedarse para siempre.
 
 La firma será **“Laura · De Cádiz a la Luna”** y el enlace **“Nuestra historia”**.
 
