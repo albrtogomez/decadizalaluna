@@ -32,7 +32,7 @@ The homepage prototype is **fully implemented** (all 9 sections, GSAP animation 
 | `src/data/escenas.ts` | 18 SVG editorial scenes used as photo placeholders |
 | `src/components/Escena.astro` | Renders a named SVG scene with hover tooltip showing photo intent |
 | `src/components/Logotipo.astro` | "De Cádiz a la Luna" with SVG gesture; accepts `tono: 'azul' \| 'caliza'` |
-| `src/components/LineaDeRuta.astro` | SVG overlay for the scroll-drawn route line; hidden on mobile |
+| `src/components/LineaDeRuta.astro` | SVG overlay for the route line: dashed "plan" path (full route, always visible), solid coral "recorrido" revealed on scroll, hito markers and travelling viajero dot; hidden on mobile |
 | `src/components/Cabecera.astro` | Fixed header; transparent → compact on scroll; hamburger mobile nav |
 | `src/components/Hero.astro` | Full-height hero with GSAP stagger entry sequence |
 | `src/components/RutasPrincipales.astro` | Three expanding editorial panels |
@@ -46,13 +46,13 @@ The homepage prototype is **fully implemented** (all 9 sections, GSAP animation 
 
 ### Animation system (`src/scripts/animaciones.ts`)
 
-- **`construirLineaRuta`** — Catmull-Rom → cubic Bézier through 10 section anchors; scrub with ScrollTrigger; recalculates on resize (220 ms debounce) and `load`. Hidden below 896 px.
+- **`construirLineaRuta`** — Catmull-Rom → cubic Bézier through 10 section anchors (origin snaps to the hero cue's `[data-origen-ruta]` dot); scrub with ScrollTrigger; recalculates on resize (220 ms debounce) and `load`. Hidden below 896 px. Travel-map metaphor: the full route is a faint dashed *plan* whose vertical gradient turns the ink caliza across `FRANJAS_OSCURAS` (`#cadiz`), so the line crosses dark sections instead of hiding; the travelled part draws solid coral via mask; a *viajero* (coral dot + pulsing halo) rides the tip; anchors flagged `hito: true` get markers that pop (`back.out`) when the tip reaches them and retract on reverse scroll. Left-margin hitos use `xf: 0.035` to sit in the margin channel outside the 84rem container. Stacking contract: `.linea-ruta` at `z-index: 1`, above section backgrounds but below `.seccion > .contenedor` and hero content (`z-index: 2`); `.seccion` and `.hero` must NOT create stacking contexts (no z-index).
 - **`entradaHero`** — GSAP stagger (`y: 26, autoAlpha: 0`) on `[data-hero-seq]` elements.
 - **`revelados`** — fade-up on `[data-revela]` as sections enter viewport at 86%.
 - **`parallax`** — gentle `yPercent` scrub on `[data-parallax]` (Empieza principal photo).
 - **`veloCadiz`** — caliza overlay fades out as the Cádiz section enters, creating the chromatic transition.
 - **`prepararDibujos`** — draws SVG paths with `data-dibuja` (province map contour, footer moon) on viewport entry.
-- **`prefers-reduced-motion`** — all content immediately visible; dashoffset set to 0; no GSAP timelines run.
+- **`prefers-reduced-motion`** — all content immediately visible; the route line appears fully drawn with all hitos shown and the viajero hidden; no GSAP timelines run.
 
 ### Photo placeholders
 
