@@ -26,9 +26,21 @@
         stroke-linecap="round"
       />
     </mask>
+    <!-- Máscara inversa: oculta el plan en el tramo ya recorrido para que la
+         discontinua no se transparente bajo el trazo coral -->
+    <mask id="linea-ruta-mascara-plan" maskUnits="userSpaceOnUse">
+      <rect id="linea-ruta-plan-fondo" fill="#fff" x="0" y="0" width="100%" height="100%" />
+      <path
+        id="linea-ruta-oculto"
+        fill="none"
+        stroke="#000"
+        stroke-width="16"
+        stroke-linecap="round"
+      />
+    </mask>
   </defs>
 
-  <!-- El plan de viaje: la ruta completa, discontinua y tenue -->
+  <!-- El plan de viaje: la ruta por recorrer, discontinua y tenue -->
   <path
     id="linea-ruta-plan"
     fill="none"
@@ -36,6 +48,7 @@
     stroke-width="2"
     stroke-dasharray="9 8"
     stroke-linecap="round"
+    mask="url(#linea-ruta-mascara-plan)"
   />
 
   <!-- El camino recorrido: trazo sólido coral que se dibuja con el scroll -->
@@ -43,7 +56,7 @@
     id="linea-ruta-trazo"
     fill="none"
     stroke="#E9785D"
-    stroke-opacity="0.9"
+    stroke-opacity="0.6"
     stroke-width="3"
     stroke-linecap="round"
     mask="url(#linea-ruta-mascara)"

@@ -28,7 +28,7 @@ The homepage prototype is **fully implemented** (all 9 sections, GSAP animation 
 | `src/data/escenas.ts` | 18 SVG editorial scenes used as photo placeholders |
 | `src/components/Escena.astro` | Renders a named SVG scene with hover tooltip showing photo intent |
 | `src/components/Logotipo.astro` | "De Cádiz a la Luna" with SVG gesture; accepts `tono: 'azul' \| 'caliza'` |
-| `src/components/LineaDeRuta.astro` | SVG overlay for the route line: dashed "plan" path (full route, always visible), solid coral "recorrido" revealed on scroll, hito markers and travelling viajero dot; hidden on mobile |
+| `src/components/LineaDeRuta.astro` | SVG overlay for the route line: dashed "plan" path (route ahead; an inverse mask hides it under the travelled part), solid coral "recorrido" revealed on scroll, hito markers and travelling viajero dot; hidden on mobile |
 | `src/components/Cabecera.astro` | Fixed header; transparent → compact on scroll; hamburger mobile nav |
 | `src/components/Hero.astro` | Full-height hero with GSAP stagger entry sequence |
 | `src/components/RutasPrincipales.astro` | Three expanding editorial panels |

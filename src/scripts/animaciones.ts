@@ -202,11 +202,14 @@ function avanzarViaje(
 function construirLineaRuta(sinMovimiento: boolean) {
   const svg = document.getElementById('linea-ruta');
   const plan = document.getElementById('linea-ruta-plan');
+  const planFondo = document.getElementById('linea-ruta-plan-fondo');
   const trazo = document.getElementById('linea-ruta-trazo');
   const revelado = document.getElementById('linea-ruta-revelado');
+  const oculto = document.getElementById('linea-ruta-oculto');
   const grupoHitos = document.getElementById('linea-ruta-hitos');
   const pagina = document.querySelector('main.pagina');
-  if (!svg || !plan || !trazo || !revelado || !grupoHitos || !pagina) return;
+  if (!svg || !plan || !planFondo || !trazo || !revelado || !oculto || !grupoHitos || !pagina)
+    return;
 
   dibujoLinea?.scrollTrigger?.kill();
   dibujoLinea?.kill();
@@ -219,6 +222,7 @@ function construirLineaRuta(sinMovimiento: boolean) {
     plan.removeAttribute('d');
     trazo.removeAttribute('d');
     revelado.removeAttribute('d');
+    oculto.removeAttribute('d');
     grupoHitos.innerHTML = '';
     return;
   }
@@ -241,6 +245,9 @@ function construirLineaRuta(sinMovimiento: boolean) {
   plan.setAttribute('d', camino);
   trazo.setAttribute('d', camino);
   revelado.setAttribute('d', camino);
+  oculto.setAttribute('d', camino);
+  planFondo.setAttribute('width', String(Math.round(ancho)));
+  planFondo.setAttribute('height', String(Math.round(alto)));
 
   pintarTinta(base, alto);
 
@@ -250,15 +257,15 @@ function construirLineaRuta(sinMovimiento: boolean) {
   crearHitos(grupoHitos, caminoMedible, puntos, longitud, sinMovimiento);
 
   if (sinMovimiento) {
-    gsap.set(revelado, { strokeDasharray: 'none', strokeDashoffset: 0 });
+    gsap.set([revelado, oculto], { strokeDasharray: 'none', strokeDashoffset: 0 });
     prepararViajero(true);
     return;
   }
 
   const viajero = prepararViajero(false);
 
-  gsap.set(revelado, { strokeDasharray: longitud, strokeDashoffset: longitud });
-  dibujoLinea = gsap.to(revelado, {
+  gsap.set([revelado, oculto], { strokeDasharray: longitud, strokeDashoffset: longitud });
+  dibujoLinea = gsap.to([revelado, oculto], {
     strokeDashoffset: 0,
     ease: 'none',
     scrollTrigger: {
