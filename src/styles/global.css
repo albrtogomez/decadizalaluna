@@ -233,8 +233,15 @@ figure {
 
 .seccion {
   position: relative;
-  z-index: 1;
   padding-block: var(--espacio-seccion);
+}
+
+/* El contenido de cada sección viaja por encima de la línea de ruta; los
+   fondos de sección quedan debajo, de modo que la línea los cruza sin
+   pisar texto ni imágenes. */
+.seccion > .contenedor {
+  position: relative;
+  z-index: 2;
 }
 
 .seccion-cabecera {
@@ -335,7 +342,7 @@ figure {
   position: absolute;
   inset: 0;
   width: 100%;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
 }
 
