@@ -1,5 +1,6 @@
 ---
 import Escena from './Escena.astro';
+import Etiqueta from './Etiqueta.astro';
 import { contenidosDestacados } from '../data/portada';
 
 const [principal, ...secundarios] = contenidosDestacados;
@@ -9,7 +10,7 @@ const [principal, ...secundarios] = contenidosDestacados;
   <div class="contenedor">
     <header class="seccion-cabecera" data-revela>
       <div class="empieza-encabezado">
-        <p class="etiqueta">Selección editorial</p>
+        <Etiqueta>Selección editorial</Etiqueta>
         <h2 class="titular-seccion" id="empieza-titulo">Empieza por aquí</h2>
       </div>
       <a class="enlace-ruta" href="#paradas" title="El archivo completo queda fuera del prototipo">

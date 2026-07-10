@@ -1,5 +1,6 @@
 ---
 import Escena from './Escena.astro';
+import Etiqueta from './Etiqueta.astro';
 import { publicacionesRecientes } from '../data/portada';
 ---
 
@@ -7,7 +8,7 @@ import { publicacionesRecientes } from '../data/portada';
   <div class="contenedor">
     <header class="seccion-cabecera" data-revela>
       <div class="paradas-encabezado">
-        <p class="etiqueta">El cuaderno sigue en marcha</p>
+        <Etiqueta>El cuaderno sigue en marcha</Etiqueta>
         <h2 class="titular-seccion titular-seccion--menor" id="paradas-titulo">Últimas paradas</h2>
       </div>
       <a class="enlace-ruta" href="#" title="El cuaderno completo queda fuera del prototipo">

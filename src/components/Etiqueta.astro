@@ -1,0 +1,99 @@
+---
+/**
+ * Etiqueta editorial (kicker) con la línea de ruta en miniatura.
+ *
+ * Hereda el lenguaje de LineaDeRuta a escala local:
+ * - `hito` (por defecto): el plan discontinuo termina en el mismo hito
+ *   caliza/coral que la línea grande deja al pasar por cada sección.
+ * - `recorrido`: la metáfora completa —tramo coral recorrido, viajero y
+ *   plan por delante—, reservada al hero, donde arranca el viaje.
+ *
+ * El trazo discontinuo hereda currentColor y se adapta solo a las franjas
+ * oscuras (Cádiz, pie); el coral queda para el hito y el viajero, como en
+ * la línea grande. El dibujo al entrar en pantalla vive en animaciones.ts
+ * (dibujarEtiquetas): la traza se revela y los brotes saltan al alcanzarlos.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'p'> {
+  variante?: 'hito' | 'recorrido';
+}
+
+const { variante = 'hito', class: clase, ...resto } = Astro.props;
+---
+
+<p class:list={['etiqueta', clase]} {...resto}>
+  {
+    variante === 'recorrido' ? (
+      <svg
+        class="gesto"
+        width="62"
+        height="16"
+        viewBox="0 0 62 16"
+        aria-hidden="true"
+        data-etiqueta-gesto
+      >
+        <g data-etiqueta-traza>
+          <line class="gesto-recorrido" x1="1.5" y1="8" x2="18" y2="8" />
+          <line class="gesto-plan" x1="31" y1="8" x2="60" y2="8" />
+        </g>
+        <g data-etiqueta-brote>
+          <circle class="gesto-halo" cx="23.5" cy="8" r="5.5" />
+          <circle class="gesto-viajero" cx="23.5" cy="8" r="3" />
+        </g>
+      </svg>
+    ) : (
+      <svg
+        class="gesto"
+        width="54"
+        height="16"
+        viewBox="0 0 54 16"
+        aria-hidden="true"
+        data-etiqueta-gesto
+      >
+        <g data-etiqueta-traza>
+          <line class="gesto-plan" x1="1" y1="8" x2="41" y2="8" />
+        </g>
+        <circle class="gesto-hito" cx="48" cy="8" r="4" data-etiqueta-brote />
+      </svg>
+    )
+  }
+  <slot />
+</p>
+
+<style>
+  .gesto {
+    flex: none;
+    display: block;
+    overflow: visible;
+  }
+
+  .gesto-plan {
+    stroke: currentColor;
+    stroke-opacity: 0.5;
+    stroke-width: 2;
+    stroke-dasharray: 5 4.5;
+    stroke-linecap: round;
+  }
+
+  .gesto-recorrido {
+    stroke: var(--coral);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  .gesto-viajero {
+    fill: var(--coral);
+  }
+
+  .gesto-halo {
+    fill: var(--coral);
+    opacity: 0.18;
+  }
+
+  .gesto-hito {
+    fill: var(--caliza);
+    stroke: var(--coral);
+    stroke-width: 2;
+  }
+</style>
